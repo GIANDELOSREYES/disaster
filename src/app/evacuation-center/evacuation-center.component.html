@@ -1,0 +1,54 @@
+<div style="text-align:center; margin-top:6rem; display: flex; flex-direction: column; width: 30rem; justify-self: center; gap: 10px">
+    <h1 style="font-weight: 600; color: rgb(46, 143, 46);">Evacuation Management</h1>
+<!-- Add Student Area-->
+<input type="text" [value]="centerName()"
+(input)="centerName.set($any($event.target).value)" placeholder="Center Name">
+<input type="text" [value]="barangay()"
+(input)="barangay.set($any($event.target).value)" placeholder="Barangay">
+<input type="number" [value]="capacity()"
+(input)="capacity.set($any($event.target).valueAsNumber)" placeholder="Capacity">
+<input type="number" [value]="currentPopulation()"
+(input)="currentPopulation.set($any($event.target).valueAsNumber)" placeholder="Current Population">
+<input type="text" [value]="status()"
+(input)="status.set($any($event.target).value)" placeholder="Status">
+<button (click)="addRecord()" style="background-color: rgb(46, 143, 46); color: white; border-radius: 20px; border: none; padding: 10px 20px;">Add Record</button>
+
+</div>
+
+<div style="display: flex; flex-direction: column; width: 30rem; justify-self: center;">
+<hr>
+<!-- List Students Area-->
+<div *ngFor="let evac of evacuation" style="margin-bottom:10px; gap: 5px; display: flex; flex-direction: column;">
+
+<label>Center Name</label>
+
+<input type="text" [value]="evac.centerName" (input)="evac.centerName =
+$any($event.target).value">
+
+<label>Barangay</label>
+
+<input type="text" [value]="evac.barangay" (input)="evac.barangay =
+$any($event.target).value">
+
+<label>Capacity</label>
+
+<input type="number" [value]="evac.capacity" (input)="evac.capacity =
+$any($event.target).valueAsNumber">
+
+<label>Current Population</label>
+
+<input type="number" [value]="evac.currentPopulation" (input)="evac.currentPopulation =
+$any($event.target).valueAsNumber">
+
+<label>Status</label>
+
+<input type="text" [value]="evac.status" (input)="evac.status =
+$any($event.target).value">
+
+<br>
+
+<button style="background-color: rgb(46, 143, 46); color: white; border-radius: 20px; border: none; padding: 10px 20px;" (click)="updateRecord(evac.id, evac.centerName,evac.barangay,evac.capacity,evac.currentPopulation, evac.status)">Update</button>
+<button style="background-color: rgb(46, 143, 46); color: white; border-radius: 20px; border: none; padding: 10px 20px;"  (click)="deleteRecord(evac.id)">Delete</button>
+</div>
+</div>
+

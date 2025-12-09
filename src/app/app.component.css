@@ -1,0 +1,8 @@
+.navbar{
+    background-color: rgb(46, 143, 46);
+}
+
+.navbar-brand, .nav-link{
+    color: white;
+    font-weight: 600;
+}

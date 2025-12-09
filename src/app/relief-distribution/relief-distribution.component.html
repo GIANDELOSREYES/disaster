@@ -1,0 +1,37 @@
+<div style="text-align:center; margin-top:6rem; display: flex; flex-direction: column; width: 30rem; justify-self: center; gap: 10px">
+    <h1 style="font-weight: 600; color: rgb(46, 143, 46);">Relief Management</h1>
+<!-- Add Student Area-->
+<input type="date" [value]="date()"
+(input)="date.set($any($event.target).value)" placeholder="Date">
+<input type="text" [value]="barangay()"
+(input)="barangay.set($any($event.target).value)" placeholder="barangay">
+<input type="number" [value]="numberOfFamilies()"
+(input)="numberOfFamilies.set($any($event.target).valueAsNumber)" placeholder="Number of Families">
+<input type="text" [value]="reliefItems()"
+(input)="reliefItems.set($any($event.target).value)" placeholder="Relief Items">
+<input type="text" [value]="distributedBy()"
+(input)="distributedBy.set($any($event.target).value)" placeholder="Distributed By">
+
+<button (click)="addRecord()" style="background-color: rgb(46, 143, 46); color: white; border-radius: 20px; border: none; padding: 10px 20px;">Add Record</button>
+</div>
+<div style="display: flex; flex-direction: column; width: 30rem; justify-self: center;"> 
+
+<hr>
+<!-- List Students Area-->
+<div *ngFor="let reli of relief" style="margin-bottom:10px; gap: 5px; display: flex; flex-direction: column;">
+<input [value]="reli.date" (input)="reli.date = $any($event.target).value">
+<input type="text" [value]="reli.barangay" (input)="reli.barangay =
+$any($event.target).value">
+<input type="number" [value]="reli.numberOfFamilies" (input)="reli.numberOfFamilies =
+$any($event.target).valueAsNumber">
+<input type="text" [value]="reli.reliefItems" (input)="reli.reliefItems =
+$any($event.target).value">
+<input type="text" [value]="reli.distributedBy" (input)="reli.distributedBy =
+$any($event.target).value">
+
+<button style="background-color: rgb(46, 143, 46); color: white; border-radius: 20px; border: none; padding: 10px 20px;" (click)="updateRecord(reli.id, reli.date,reli.barangay,reli.numberOfFamilies,reli.reliefItems, reli.distributedBy)">Update</button>
+<button style="background-color: rgb(46, 143, 46); color: white; border-radius: 20px; border: none; padding: 10px 20px;" (click)="deleteRecord(reli.id)">Delete</button>
+</div>
+</div>
+
+

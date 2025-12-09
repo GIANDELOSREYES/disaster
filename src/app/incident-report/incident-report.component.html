@@ -1,0 +1,36 @@
+<div style="text-align:center; margin-top:6rem; display: flex; flex-direction: column; width: 30rem; justify-self: center; gap: 10px">
+        <h1 style="font-weight: 600; color: rgb(46, 143, 46); font-size: 2rem;">Indicent Report Management</h1>
+<!-- Add Student Area-->
+<input type="date" [value]="date()"
+(input)="date.set($any($event.target).value)" placeholder="Date">
+<input type="text" [value]="location()"
+(input)="location.set($any($event.target).value)" placeholder="Location">
+<input type="text" [value]="incidentType()"
+(input)="incidentType.set($any($event.target).value)" placeholder="Incident Type">
+<input type="text" [value]="damageLevel()"
+(input)="damageLevel.set($any($event.target).value)" placeholder="Damage Level">
+<input type="text" [value]="remarks()"
+(input)="remarks.set($any($event.target).value)" placeholder="Remarks">
+
+<button style="background-color: rgb(46, 143, 46); color: white; border-radius: 20px; border: none; padding: 10px 20px;" (click)="addRecord()">Add Record</button>
+
+</div>
+<div style="display: flex; flex-direction: column; width: 30rem; justify-self: center;">
+<hr>
+<!-- List Students Area-->
+<div *ngFor="let inci of incident" style="margin-bottom:10px; gap: 5px; display: flex; flex-direction: column;">
+<input [value]="inci.date" (input)="inci.date = $any($event.target).value">
+<input type="text" [value]="inci.location" (input)="inci.location =
+$any($event.target).value">
+<input type="text" [value]="inci.incidentType" (input)="inci.incidentType =
+$any($event.target).value">
+<input type="text" [value]="inci.damageLevel" (input)="inci.damageLevel =
+$any($event.target).value">
+<input type="text" [value]="inci.remarks" (input)="inci.remarks =
+$any($event.target).value">
+
+<button style="background-color: rgb(46, 143, 46); color: white; border-radius: 20px; border: none; padding: 10px 20px;" (click)="updateRecord(inci.id, inci.date,inci.location,inci.incidentType,inci.damageLevel, inci.remarks)">Update</button>
+<button style="background-color: rgb(46, 143, 46); color: white; border-radius: 20px; border: none; padding: 10px 20px;" (click)="deleteRecord(inci.id)">Delete</button>
+</div>
+</div>
+
